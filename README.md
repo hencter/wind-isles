@@ -2,7 +2,7 @@
 
 与 MICA-07、KITE-04 和小猫 Mochi 一起旅行。从初晴坡按 F 起飞，在海面滑行，或在绯樱茶庭扎营。游戏没有固定的任务顺序，进度保存在自己的浏览器里。
 
-[下载单文件离线版](https://github.com/hencter/wind-isles/raw/refs/heads/main/output/WindIsles/index.html) · [旅行手册](output/WindIsles/README.md) · [开发说明](src/wind/README.md)
+**[在线游玩](https://hencter.github.io/wind-isles/)** · [下载单文件离线版](https://github.com/hencter/wind-isles/raw/refs/heads/main/output/WindIsles/index.html) · [旅行手册](output/WindIsles/README.md) · [开发说明](src/wind/README.md)
 
 ![风屿漫游实机画面](output/WindIsles/封面.jpg)
 
@@ -30,6 +30,8 @@ npm --prefix src/wind run build
 node web/prepare.mjs
 ```
 
-构建输出 `output/WindIsles/index.html`。最后一步生成仅含网页和展示素材的 `dist/`，可作为 Cloudflare Pages 的静态目录。更新源码后请先重新构建。原始 Blender 工程、制作缓存、个人存档和授权文件均未包含在仓库中。
+构建输出 `output/WindIsles/index.html`。最后一步生成仅含网页和展示素材的 `dist/`，可作为 Cloudflare Pages 的静态目录。发布前将环境变量 `SITE_URL` 设为目标站点的完整网址，方便社交平台读取封面。运行 `node web/check.mjs` 可以本地测试发布目录，也可以传入完整网址进行访客测试。
+
+GitHub Pages 从 `gh-pages` 分支发布。更新源码后请重新构建并发布静态目录。原始 Blender 工程、制作缓存、个人存档和授权文件均未包含在仓库中。
 
 项目使用 Three.js r180，许可见 [Three-LICENSE.txt](output/WindIsles/Three-LICENSE.txt)。

@@ -10,7 +10,7 @@ mkdirSync(out,{recursive:true});
 for (const n of readdirSync(out)) {
   if (!allowed.includes(n)) throw Error('Unexpected file in dist: '+n);
 }
-const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
+const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).href.replace(/\/$/,'') : '';
 const text = '和 MICA、KITE 与小猫 Mochi 飞越群岛。自由飞行、露营、看极光，打开浏览器就能玩。';
 const tags = [
   '<meta name="description" content="'+text+'">',
@@ -21,7 +21,7 @@ const tags = [
   '<meta property="og:image:width" content="1440">',
   '<meta property="og:image:height" content="840">',
   '<meta name="twitter:card" content="summary_large_image">',
-  '<link rel="icon" type="image/svg+xml" href="/icon.svg">'
+  '<link rel="icon" type="image/svg+xml" href="./icon.svg">'
 ];
 if (origin) tags.push('<meta property="og:url" content="'+origin+'/">');
 const html = readFileSync(join(game,'index.html'),'utf8');
