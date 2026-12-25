@@ -1,0 +1,26 @@
+import {build} from 'esbuild';
+import {readFileSync as read,writeFileSync as write, mkdirSync,existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {dirname,resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {gzipSync} from 'node:zlib';
+const dir=dirname(fileURLToPath(import.meta.url));
+process.chdir(dir);
+const dev=process.argv.includes('--dev');
+const models=resolve('assets'),temp=resolve('../../work/wind'),out=dev?temp:resolve('../../output/WindIsles');
+mkdirSync(temp,{recursive:true});mkdirSync(out,{recursive:true});
+mkdirSync(models,{recursive:true});
+if(!existsSync(models+'/bead.glb'))execFileSync('python',['bead.py'],{stdio:'inherit'});
+if(!['mica','kite','mochi'].every(n=>existsSync(models+'/'+n+'.glb')))execFileSync(process.execPath,['pack-cast.mjs'],{stdio:'inherit'});
+const buf={};
+for(const n of ['mica','kite','mochi','bead'])buf[n]=gzipSync(read(models+'/'+n+'.glb'),{level:7}).toString('base64');
+const entry='game.js';
+const script=await build({absWorkingDir:dir,entryPoints:[entry],bundle:true,write:false,minify:!dev,format:'iife',target:'es2022',define:{TEST:dev?'true':'false'},legalComments:'inline'});
+const js=script.outputFiles[0].text.replaceAll(/<\/script/gi,'<\\/script');
+let shell=read('shell.html','utf8');
+let css=existsSync('style.css')?read('style.css','utf8'):'';
+const html=shell.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<!-- Three.js\n'+read('node_modules/three/LICENSE','utf8')+'-->').replace('%%STYLE%%',()=>css).replace('%%GAME%%',()=>'<script>const assets='+JSON.stringify(buf)+';\n'+js+'</script>');
+write(out+'/index.html',html);
+write(out+'/Three-LICENSE.txt',read('node_modules/three/LICENSE'));
+console.log(out, (Buffer.byteLength(html)/1048576).toFixed(2),'MiB');
+

@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+*.tmp
+work/
+dist/
+output/*.zip
+output/WindIsles/*.mp4
+.DS_Store
+Thumbs.db

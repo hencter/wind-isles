@@ -1,0 +1,20 @@
+{
+  "name": "wind-isles",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node pack.mjs",
+    "test": "node verify.mjs",
+    "test:world": "node pack.mjs --dev && node verify.mjs --dev && node flight-test.mjs",
+    "models": "node pack-cast.mjs && python bead.py"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "meshoptimizer": "^0.24.0",
+    "playwright-core": "1.58.2"
+  }
+}
